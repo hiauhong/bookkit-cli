@@ -1,0 +1,42 @@
+{
+  "_comment": "微信读书网关回包的离线样本（Scripts/verify-weread.py 用）。里面的每一个坑都对应真机上实测过的一类数据：progress 缺失≠0、finishReading=1 但 progress=0、progress 是 0-100 的整数（1 就是 1%）、二级分类要折成一级、笔记本要翻页。改这里等于改测试的判据。",
+  "responses": {
+    "/shelf/sync": {
+      "books": [
+        {"bookId": "b1", "title": "商业书", "author": "作者甲", "category": "经济理财-商业", "finishReading": 0, "readUpdateTime": 1700000000},
+        {"bookId": "b2", "title": "管理书", "author": "作者乙", "category": "经济理财-管理", "finishReading": 1, "readUpdateTime": 1700000001},
+        {"bookId": "b3", "title": "手动标读完", "category": "个人成长-认知思维", "finishReading": 1, "readUpdateTime": 1600000000},
+        {"bookId": "b4", "title": "没有进度记录", "author": "作者丙", "category": null, "finishReading": 0, "readUpdateTime": 1500000000},
+        {"bookId": "b5", "title": "在读一半", "author": "作者丁", "category": "计算机-计算机综合", "finishReading": 0, "readUpdateTime": 1700000002},
+        {"bookId": "b6", "title": "代码大全", "author": "Steve McConnell", "category": "计算机-计算机综合", "finishReading": 0, "readUpdateTime": 1700000003}
+      ],
+      "albums": [],
+      "bookCount": 6
+    },
+    "/book/getprogress": {
+      "b1": {"bookId": "b1", "book": {"progress": 1, "recordReadingTime": 60, "updateTime": 1700000000}},
+      "b2": {"bookId": "b2", "book": {"progress": 100, "finishTime": 1700000100, "recordReadingTime": 7200, "updateTime": 1700000001}},
+      "b3": {"bookId": "b3", "book": {"progress": 0, "finishTime": 1600000001, "recordReadingTime": 0, "updateTime": 1600000000}},
+      "b4": {"bookId": "b4", "book": {"chapterUid": 3, "isStartReading": 0, "updateTime": 1500000000}},
+      "b5": {"bookId": "b5", "book": {"progress": 50, "recordReadingTime": 3600, "updateTime": 1700000002}},
+      "b6": {"bookId": "b6", "book": {"progress": 50, "recordReadingTime": 900, "updateTime": 1700000003}}
+    },
+    "/user/notebooks": [
+      {
+        "totalBookCount": 3,
+        "hasMore": 1,
+        "books": [
+          {"bookId": "b1", "noteCount": 3, "reviewCount": 2, "bookmarkCount": 1, "sort": 1700000000},
+          {"bookId": "b2", "noteCount": 5, "reviewCount": 0, "bookmarkCount": 0, "sort": 1699999999}
+        ]
+      },
+      {
+        "totalBookCount": 3,
+        "hasMore": 0,
+        "books": [
+          {"bookId": "b5", "noteCount": 2, "reviewCount": 1, "bookmarkCount": 0, "sort": 1699999998}
+        ]
+      }
+    ]
+  }
+}
