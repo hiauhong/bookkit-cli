@@ -1,5 +1,7 @@
 # BookKit CLI
 
+[![Vibe coded](https://img.shields.io/badge/vibe-coded-%23ff69b4?style=flat-square)](https://en.wikipedia.org/wiki/Vibe_coding)
+
 在 Mac 上把 Apple Books 或微信读书的书架、阅读进度和笔记数量导出为 JSON，方便自己统计或做可视化。
 
 ## 怎么用
